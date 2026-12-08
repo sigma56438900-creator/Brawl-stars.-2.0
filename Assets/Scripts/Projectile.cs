@@ -36,7 +36,7 @@ namespace BrawlTwo
 
         private void OnTriggerEnter(Collider other)
         {
-            var fighter=other.GetComponent<FighterController>();
+            var fighter=other.GetComponentInParent<FighterController>();
             if (fighter!=null && fighter.IsPlayer!=fromPlayer)
             {
                 fighter.TakeDamage(damage);

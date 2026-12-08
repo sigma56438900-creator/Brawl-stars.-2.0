@@ -21,7 +21,7 @@ public static class BuildScript
         PlayerSettings.applicationIdentifier="com.sigmastudio.brawlstars20";
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android,"com.sigmastudio.brawlstars20");
-        PlayerSettings.Android.minSdkVersion=Android最低Sdk();
+        PlayerSettings.Android.minSdkVersion=MinimumAndroidSdk();
         PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android,ScriptingImplementation.IL2CPP);
         PlayerSettings.stripEngineCode=true;
@@ -39,7 +39,7 @@ public static class BuildScript
         Debug.Log("APK created at Build/Android/BrawlStars20.apk");
     }
 
-    private static AndroidSdkVersions Android最低Sdk()
+    private static AndroidSdkVersions MinimumAndroidSdk()
     {
         return AndroidSdkVersions.AndroidApiLevel23;
     }

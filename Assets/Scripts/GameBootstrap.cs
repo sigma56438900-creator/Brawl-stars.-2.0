@@ -12,6 +12,7 @@ namespace BrawlTwo
         public GameObject MenuPanel { get; private set; }
         public GameObject HudPanel { get; private set; }
         private Canvas canvas;
+        private GameObject matchRoot;
         private int botsRemaining;
         private bool matchActive;
 
@@ -99,6 +100,8 @@ namespace BrawlTwo
 
         private void ShowMainMenu()
         {
+            matchActive = false;
+            if (matchRoot != null) Destroy(matchRoot);
             ClearPanels();
             MenuPanel = MakePanel("Main Menu");
             MakeText(MenuPanel.transform, "BRAWL", 94, new Vector2(0.5f, 0.78f), Vector2.zero, new Vector2(800, 120), new Color(1f, 0.82f, 0.12f));
@@ -128,6 +131,8 @@ namespace BrawlTwo
         public void StartMatch()
         {
             ClearPanels();
+            if (matchRoot != null) Destroy(matchRoot);
+            matchRoot = new GameObject("Match World");
             BuildArena();
             BuildFighters();
             CreateHud();
@@ -163,6 +168,7 @@ namespace BrawlTwo
         private GameObject CreatePrimitive(PrimitiveType type, string name, Vector3 position, Vector3 scale, Color color)
         {
             var go = GameObject.CreatePrimitive(type);
+            if (matchRoot != null) go.transform.SetParent(matchRoot.transform, true);
             go.name = name; go.transform.position = position; go.transform.localScale = scale;
             var renderer = go.GetComponent<Renderer>();
             renderer.material = new Material(Shader.Find("Standard"));
@@ -188,6 +194,7 @@ namespace BrawlTwo
         private GameObject CreateFighter(string name, Vector3 position, Color bodyColor, bool player)
         {
             var root = new GameObject(name);
+            if (matchRoot != null) root.transform.SetParent(matchRoot.transform, true);
             root.transform.position = position;
             var body = CreatePrimitive(PrimitiveType.Capsule, "Body", position, new Vector3(0.9f,1.05f,0.8f), bodyColor);
             body.transform.SetParent(root.transform, true);
