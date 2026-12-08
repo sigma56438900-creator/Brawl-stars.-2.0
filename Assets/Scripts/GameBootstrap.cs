@@ -186,6 +186,8 @@ namespace BrawlTwo
             for (int i=0;i<starts.Length;i++)
             {
                 var bot = CreateFighter("BOT " + (i+1), starts[i], new Color(0.90f,0.25f,0.20f), false);
+                var botFighter = bot.AddComponent<FighterController>();
+                botFighter.IsPlayer = false;
                 var ai = bot.AddComponent<BotController>();
                 ai.Target = Player;
             }

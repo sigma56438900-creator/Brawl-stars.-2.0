@@ -21,6 +21,9 @@ namespace BrawlTwo
             renderer.material.color=playerOwned ? new Color(1f,0.78f,0.18f) : new Color(1f,0.2f,0.18f);
             var collider=go.GetComponent<SphereCollider>();
             collider.isTrigger=true;
+            var body=go.AddComponent<Rigidbody>();
+            body.isKinematic=true;
+            body.useGravity=false;
             var projectile=go.AddComponent<Projectile>();
             projectile.direction=dir.normalized;
             projectile.fromPlayer=playerOwned;
